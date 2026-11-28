@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F5EFE6;
+  --color-ivory-surface: #FAF6F0;
+  --color-berry: #733F50;
+  --color-berry-dark: #582939;
+  --color-gold: #B89563;
+  --color-gold-text: #76592D;
+  --color-rose: #C98291;
+  --color-ink-blue: #314B70;
+  --color-forest: #526B59;
+  --color-ink: #2A2024;
+  --color-ink-muted: #5C4E53;
+  --color-sand-border: #E3D9CB;
+
+  --font-serif: "Playfair Display", "Noto Serif Bengali", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Hind Siliguri", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F5EFE6;
+    color: #2A2024;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #733F50;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.lang-bn {
+  font-family: "Hind Siliguri", "Plus Jakarta Sans", sans-serif;
+}
+
+.lang-bn .font-editorial,
+.lang-bn h1,
+.lang-bn h2,
+.lang-bn h3 {
+  font-family: "Noto Serif Bengali", "Playfair Display", serif;
+}
+
+/* Custom hairline scrollbars for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
